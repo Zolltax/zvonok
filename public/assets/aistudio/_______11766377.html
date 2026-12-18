@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Звонок</title>
+<meta name="claude:search" content="Школьный помощник: расписание уроков с отсчётом до звонка, домашние задания, формулы, памятка по украинскому языку и выбор темы. Тёмно-зелёный дизайн под школьную доску.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#173f35;--card:#205045;--ink:#f3f6ee;--mute:#b4cbbd;--hi:#ffd866;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 90px}
+h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:20px 0 8px}
+.big{font-size:64px;font-weight:800;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1.1}
+.row{background:var(--card);border-radius:10px;padding:10px 12px;margin:6px 0;display:flex;justify-content:space-between;gap:10px}
+.now{outline:2px solid var(--hi)}small{color:var(--mute)}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mute);border-radius:10px;padding:10px;width:100%;margin:4px 0}
+button.a{background:var(--hi);color:var(--bg);border:0;font-weight:700}
+.x{width:auto;padding:2px 10px;margin:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;margin:0;font-size:13px;padding:10px 2px}nav .on{color:var(--hi);font-weight:700}
+</style></head><body><main id="m"></main><nav id="n"></nav>
+<script>
+const D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+let S={v:2,bells:'08:30-09:15\n09:25-10:10\n10:20-11:05\n12:25-13:10\n13:20-14:05\n14:15-15:00\n15:10-15:55',
+days:{1:'геометрія\nгромадянська освіта\nфізкультура\nанглійська мова\nісторія\nукраїнська література\nбіологія',2:'фізкультура\nмистецтво\nхімія / географія\nалгебра\nукраїнська мова\nукраїнська мова',3:'громадянська освіта\nукраїнська література\nфізика\nанглійська мова\nгеометрія\nукраїнська література\nхімія',4:'фізика\nбіологія\nінформатика / історія\nісторія\nгеографія\nукраїнська мова\nукраїнська мова',5:'— / мистецтво\nзарубіжна література\nфізкультура\nукраїнська література\nалгебра\nфізика\nінформатика'},hw:[]};
+try{const o=JSON.parse(localStorage.zvonok||'{}');if(o.v===2)Object.assign(S,o);else if(o.hw)S.hw=o.hw}catch(e){}
+const save=()=>{try{localStorage.zvonok=JSON.stringify(S)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const mins=t=>{const[h,m]=t.split(':');return +h*60+ +m};
+function lessons(d){const b=S.bells.trim().split('\n');return (S.days[d]||'').trim().split('\n').map((l,i)=>{const[n,k]=l.split(',');const t=(b[i]||'').split('-');return{n:n.trim(),k:(k||'').trim(),t,i}}).filter(l=>l.n&&l.n!=='-')}
+let tab='Сегодня',day=new Date().getDay()||1;
+const F=[['Теорема Пифагора','a² + b² = c²'],['Дискриминант','D = b² − 4ac'],['Корни уравнения','x = (−b ± √D) / 2a'],['Разность квадратов','a² − b² = (a − b)(a + b)'],['Квадрат суммы','(a + b)² = a² + 2ab + b²'],['Площадь круга','S = πr²'],['Площадь треугольника','S = ah / 2'],['Теорема синусов','a / sin α = 2R'],['Теорема косинусов','c² = a² + b² − 2ab·cos γ'],['Второй закон Ньютона','F = ma'],['Кинетическая энергия','E = mv² / 2'],['Закон Ома','I = U / R'],['Плотность','ρ = m / V'],['Путь','s = vt']];
+const M=[['Апостроф','Перед я, ю, є, ї після б, п, в, м, ф: м’яч, п’ять. Після р: бур’ян. Після префікса на приголосний: об’єкт. Але: свято, цвях (перед губним є інший кореневий приголосний, крім р).'],['М’який знак','У кінці слова після д, т, з, с, ц, л, н: «Де ти з’їси ці лини». Напр.: мідь, кінець.'],['Префікси з- і с-','с- перед к, п, т, ф, х («кафе „Птах“»): сказати, спитати. Інакше з-: зробити.'],['Пре-, при-, прі-','пре- означає «дуже»: прегарний. при- означає наближення, приєднання, неповну дію: прийти, пришити. прі-: прізвище, прізвисько, прірва.'],['Не з дієсловами','Окремо: не знаю. Разом, якщо без «не» не вживається (ненавидіти) або «недо-» означає «недостатньо» (недобачати).'],['Правило «дев’ятки»','У загальних словах іншомовного походження після д, т, з, с, ц, ч, ш, ж, р перед приголосним (крім й) пишемо и: диск, цирк, шифр.'],['Відмінки','Називний: хто? що?\nРодовий: кого? чого?\nДавальний: кому? чому?\nЗнахідний: кого? що?\nОрудний: ким? чим?\nМісцевий: на кому? на чому?\nКличний: звертання (мамо, друже).']];
+const T={'Доска':['#173f35','#205045','#f3f6ee','#b4cbbd','#ffd866'],'Ночь':['#14141f','#232336','#f2f2fa','#a9a9c4','#b9a2ff'],'Океан':['#0e2a47','#173d63','#eef6ff','#a7c4e0','#6fe3e1'],'Светлая':['#f4f6fb','#ffffff','#1c2333','#59627a','#2f55d4'],'Розовая':['#3b1730','#54233f','#fff0f7','#e0b3cb','#ff8fc2']};
+function paint(){const s=document.documentElement.style;(T[S.theme]||T['Доска']).forEach((c,i)=>s.setProperty(['--bg','--card','--ink','--mute','--hi'][i],c));s.fontSize=document.body.style.fontSize=S.big?'19px':'16px'}
+const lesson=(l,now)=>`<div class="row${now?' now':''}"><span>${l.i+1}. ${esc(l.n)}<br><small>${esc(l.t.join('–'))}</small></span><small>${esc(l.k)}</small></div>`;
+function status(){const d=new Date(),c=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();
+for(const l of lessons(d.getDay())){if(l.t.length<2)continue;const a=mins(l.t[0])*60,b=mins(l.t[1])*60;
+if(c<b){const left=(c<a?a:b)-c,h=Math.floor(left/3600),f=x=>String(x).padStart(2,'0');return{i:c>=a?l.i:-1,time:(h?h+':':'')+f(Math.floor(left/60)%60)+':'+f(left%60),text:c<a?'до начала: '+l.n:l.n+', до конца урока',k:l.k}}}
+return{i:-1,time:'Свободен',text:'Уроков сегодня больше нет',k:''}}
+function tick(){if(tab!=='Сегодня')return;const s=status();t.textContent=s.time;w.textContent=s.text+(s.k?' (каб. '+s.k+')':'');document.querySelectorAll('[data-i]').forEach(e=>e.firstChild.classList.toggle('now',+e.dataset.i===s.i))}
+const V={
+'Сегодня':()=>{const d=new Date().getDay();return `<h1>${D[d]}</h1><div class="big" id="t"></div><div id="w"></div><h2>Уроки сегодня</h2>`+(lessons(d).map(l=>`<div data-i="${l.i}">${lesson(l)}</div>`).join('')||'<small>Уроков нет, отдыхайте.</small>')},
+'Уроки':()=>`<h1>Расписание</h1><select id="ds">${[1,2,3,4,5,6].map(i=>`<option value="${i}"${i==day?' selected':''}>${D[i]}</option>`).join('')}</select><small>Каждый урок с новой строки: предмет, кабинет. Окно обозначьте знаком «-».</small><textarea id="le" rows="7">${esc(S.days[day]||'')}</textarea><h2>Звонки</h2><textarea id="be" rows="7">${esc(S.bells)}</textarea><button class="a" id="sv">Сохранить</button>`,
+'Домашка':()=>`<h1>Домашнее задание</h1><input id="hi" placeholder="Алгебра: № 412"><button class="a" id="add">Добавить</button>`+(S.hw.map((h,i)=>`<div class="row"><span>${esc(h)}</span><button class="x" data-del="${i}">Готово</button></div>`).join('')||'<small>Заданий пока нет.</small>'),
+'Формулы':()=>'<h1>Формулы</h1>'+F.map(f=>`<div class="row"><small>${f[0]}</small><b>${f[1]}</b></div>`).join(''),
+'Мова':()=>'<h1>Українська мова: коротко</h1>'+M.map(r=>`<h2>${r[0]}</h2><div class="row" style="white-space:pre-line">${r[1]}</div>`).join(''),
+'Тема':()=>'<h1>Настройки</h1><h2>Цвет</h2>'+Object.keys(T).map(k=>`<button class="${(S.theme||'Доска')===k?'a':''}" data-th="${k}">${k}</button>`).join('')+`<h2>Текст</h2><button id="fs">${S.big?'Обычный шрифт':'Крупный шрифт'}</button>`};
+function draw(){m.innerHTML=V[tab]();n.innerHTML=Object.keys(V).map(k=>`<button class="${k==tab?'on':''}" data-tab="${k}">${k}</button>`).join('');tick()}
+document.onclick=e=>{const b=e.target,x=b.dataset;
+if(x.tab){tab=x.tab;draw()}
+else if(x.th){S.theme=x.th;save();paint();draw()}
+else if(b.id==='fs'){S.big=!S.big;save();paint();draw()}
+else if(x.del){S.hw.splice(x.del,1);save();draw()}
+else if(b.id==='add'&&hi.value.trim()){S.hw.push(hi.value.trim());save();draw()}
+else if(b.id==='sv'){S.days[day]=le.value;S.bells=be.value;save();b.textContent='Сохранено'}};
+document.onchange=e=>{if(e.target.id==='ds'){day=+e.target.value;draw()}};
+paint();draw();setInterval(tick,1000);
+</script></body></html>

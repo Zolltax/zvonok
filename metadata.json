@@ -1,0 +1,6 @@
+{
+  "name": "Звонок — Школьный помощник",
+  "description": "Школьное приложение: расписание уроков с отсчётом до звонка, домашние задания, формулы, памятка по украинскому языку, уведомления и Android-установка.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
